@@ -30,8 +30,6 @@ Refer this [page](http://docs.ros.org/kinetic/api/dbw_mkz_msgs/html/index-msg.ht
 ```/vehicle/steering_cmd```  
 ```/vehicle/throttle_cmd```  
 ```/vehicle/turn_signal_cmd```  
-```/vehicle/filtered_accel```  
-
 
 #### Report topics (For Feedback)
 
@@ -87,3 +85,4 @@ Refer this [page](http://docs.ros.org/kinetic/api/dbw_mkz_msgs/html/index-msg.ht
 ```/vehicle/misc_1_report```  
 ```/vehicle/req_accel```  
 ```/vehicle/vin```  
+```/vehicle/filtered_accel```  
