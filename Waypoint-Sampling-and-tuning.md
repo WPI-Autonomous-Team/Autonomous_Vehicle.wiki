@@ -1,0 +1,10 @@
+Since the demo is running through a pre-defined path, making up a series of waypoints. We sample the waypoint using multiple sensors.
+
+## **Implementation**
+
+First, we used ROSbag to record the geographical position data (longitude and latitude) and direction data (Quaternion) from Xsens MTi-g-710. When plays back to the rosbag, we pick up a series of waypoints, including position and orientation only. It is recorded as [Loop Recording](https://github.com/WPI-Autonomous-Team/Autonomous_Vehicle/blob/master/matlab%20code/loopRecord_1.csv)
+file. The first column is timestamp, the second and the third columns are the latitude and longitude respectively. The Forth one and the fifth one are speed and car's orientation (yaw angle of Euler angles transformed from Quaternion).
+
+In order to drive the vehicle in a constant speed, we chose 1 m/s and feed that in each waypoint of every loop recording file. For the timestamps, we cannot make sure how long does it go from one waypoint to its next one. So we fed the data into the [https://github.com/WPI-Autonomous-Team/Autonomous_Vehicle/blob/master/matlab%20code/waypoint_plotter.m](MATLAB waypoint plotter) script. It generates a trajectory and a v-t plot. Based on that, we can tune the timestamp until the v-t plot shows the speed is almost a constant value.
+
+After the tuning, the MATLAB file generates another CSV file, shown as [coarse state](https://github.com/WPI-Autonomous-Team/Autonomous_Vehicle/blob/master/src/vehicle_motion_planning/src/data/coarseState_1.csv). The first column is the time interval from one to next waypoint, and fron the second and the fifth column represents the vehicle's state: [x, y, dx, dy]. This file was fed by [this path planning function script.](https://github.com/WPI-Autonomous-Team/Autonomous_Vehicle/blob/master/src/vehicle_motion_planning/src/scripts/path_planning_fcn.py)
